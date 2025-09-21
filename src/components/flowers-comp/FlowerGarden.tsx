@@ -202,7 +202,7 @@ function FlowerGarden({ onBack }: FlowerGardenProps) {
                             Gracias por ser esa persona especial 💛
                         </p>
 
-                        <div className="signature">✨ Por siempre tuyo, Amor47 ✨</div>
+                        <div className="signature">✨ Carlos F ✨</div>
                     </div>
                 </div>
 
@@ -231,3 +231,4 @@ function FlowerGarden({ onBack }: FlowerGardenProps) {
 }
 
 export default FlowerGarden
+
