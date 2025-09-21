@@ -1,0 +1,178 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+  filter: drop-shadow(0 0 2em #fbe461aa);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: lightgoldenrodyellow;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(
+          135deg,
+          #ffe5e5 0%,
+          #ffcccc 25%,
+          #ffb3ba 50%,
+          #ffaacc 75%,
+          #ff99dd 100%
+  );
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.floating-heart {
+  position: absolute;
+  animation: floateHearts 8s infinite linear;
+  opacity: 0.6;
+}
+
+.heart-1 { left: 10%; animation-delay: 0s; }
+.heart-2 { left: 20%; animation-delay: 1s; }
+.heart-3 { left: 30%; animation-delay: 2s; }
+.heart-4 { left: 40%; animation-delay: 3s; }
+.heart-5 { left: 60%; animation-delay: 4s; }
+.heart-6 { left: 70%; animation-delay: 5s; }
+.heart-7 { left: 80%; animation-delay: 6s; }
+.heart-8 { left: 90%; animation-delay: 7s; }
+
+@keyframes floateHearts {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.app-header {
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.logo-container h1 {
+  font-size: 2.5rem;
+  color: #8b4513;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.date-display {
+  font-size: 1.1rem;
+  color: #8b4513;
+  text-transform: capitalize;
+  font-style: italic;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.app-footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.instruction-text {
+  font-size: 1.3rem;
+  color: #8b4513;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.signature {
+  color: #ff6347;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 1rem;
+  }
+
+  .logo-container h1 {
+    font-size: 2rem;
+  }
+
+  .date-display {
+    font-size: 1rem;
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+
+  .instruction-text {
+    font-size: 1.1rem;
+  }
+}

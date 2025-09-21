@@ -1,0 +1,405 @@
+.flower-garden {
+    min-height: 100vh;
+    background: linear-gradient(
+            180deg,
+            #87ceeb 0%,
+            #98fb98 30%,
+            #90ee90 60%,
+            #32cd32 100%
+    );
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+.garden-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.sun {
+    position: absolute;
+    top: 50px;
+    right: 100px;
+    font-size: 4rem;
+    animation: sunGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes sunGlow {
+    from {
+        filter: drop-shadow(0 0 20px #ffd700);
+        transform: scale(1);
+    }
+    to {
+        filter: drop-shadow(0 0 40px #ffa500);
+        transform: scale(1.1);
+    }
+}
+
+.clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.cloud {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.8;
+    animation: floatClouds 20s linear infinite;
+}
+
+.cloud1 {
+    top: 80px;
+    left: -100px;
+}
+
+.cloud2 {
+    top: 150px;
+    left: -150px;
+    animation-delay: -10s;
+}
+
+.cloud3 {
+    top: 120px;
+    left: -120px;
+    animation-delay: -15s;
+}
+
+@keyframes floatClouds {
+    from {
+        transform: translateX(-100px);
+    }
+    to {
+        transform: translateX(calc(100vw + 100px));
+    }
+}
+
+.garden-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.main-message {
+    margin-bottom: 3rem;
+}
+
+.garden-title {
+    font-size: 3.5rem;
+    color: #8b4513;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+    margin-bottom: 1rem;
+    font-family: 'Georgia', serif;
+    animation: titleBounce 2s ease-in-out;
+}
+
+@keyframes titleBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+}
+/* Agregar estos estilos a tu FlowerGarden.css existente */
+
+.audio-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.audio-prompt {
+    background: linear-gradient(135deg, #fff9e6, #fff3b3);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 3px solid #ffd700;
+    max-width: 400px;
+    animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.audio-prompt h3 {
+    color: #b8860b;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.play-music-button {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #8b4513;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+.play-music-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+}
+
+.skip-music-button {
+    background: transparent;
+    color: #999;
+    border: 2px solid #ccc;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-left: 1rem;
+    transition: all 0.3s ease;
+}
+
+.skip-music-button:hover {
+    border-color: #999;
+    color: #666;
+}
+
+.audio-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #ffd700;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.audio-control:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .audio-prompt {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+
+    .audio-prompt h3 {
+        font-size: 1.1rem;
+    }
+
+    .play-music-button {
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+    }
+
+    .audio-control {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+.garden-subtitle {
+    font-size: 1.4rem;
+    color: #8b4513;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.special-date {
+    font-size: 2rem;
+    color: #ff6347;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    animation: datePulse 2s infinite;
+}
+
+@keyframes datePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.flowers-container {
+    position: relative;
+    height: 400px;
+    margin: 3rem 0;
+}
+
+.flower {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.flower.show {
+    opacity: 1;
+    transform: scale(1) rotate(360deg);
+}
+
+.flower:hover {
+    transform: scale(1.3) rotate(380deg);
+    filter: drop-shadow(0 0 15px #ffd700);
+}
+
+.love-message {
+    margin: 3rem 0;
+}
+
+.message-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid #ffd700;
+}
+
+.message-card h3 {
+    color: #8b4513;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.message-card p {
+    color: #8b4513;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-family: 'Georgia', serif;
+}
+
+.signature {
+    color: #ff6347;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.back-button {
+    background: linear-gradient(45deg, #32cd32, #90ee90);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(50, 205, 50, 0.3);
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(50, 205, 50, 0.4);
+}
+
+.sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: sparkleFloat 3s infinite ease-in-out;
+    opacity: 0.8;
+}
+
+@keyframes sparkleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .garden-title {
+        font-size: 2.5rem;
+    }
+
+    .sun {
+        top: 30px;
+        right: 30px;
+        font-size: 3rem;
+    }
+
+    .flowers-container {
+        height: 300px;
+    }
+
+    .flower {
+        font-size: 3rem;
+    }
+
+    .message-card {
+        padding: 1.5rem;
+    }
+
+    .message-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .message-card p {
+        font-size: 1rem;
+    }
+}
